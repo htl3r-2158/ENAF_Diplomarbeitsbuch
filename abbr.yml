@@ -1,0 +1,25 @@
+# Abkürzungen und Glossar. Verwendung im Text: #htl3r.short[enaf], #htl3r.long[enaf], #htl3r.full[enaf]
+enaf:
+  short:
+    singular: ENAF
+    plural: ENAF
+  long:
+    singular: Enterprise Network Automation Framework
+    plural: Enterprise Network Automation Frameworks
+  description: Zentrale Plattform zur automatisierten Verwaltung und Bewertung von Netzwerk-Lerntopologien
+winrm:
+  short:
+    singular: WinRM
+    plural: WinRM
+  long:
+    singular: Windows Remote Management
+    plural: Windows Remote Management
+  description: Protokoll zur Fernverwaltung von Windows-Systemen
+ci:
+  short:
+    singular: CI
+    plural: CI
+  long:
+    singular: Continuous Integration
+    plural: Continuous Integration
+  description: Automatisches Testen jeder Änderung im Repository

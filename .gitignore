@@ -1,0 +1,4 @@
+*.pdf
+!vorlage/**/*.pdf
+.DS_Store
+Thumbs.db

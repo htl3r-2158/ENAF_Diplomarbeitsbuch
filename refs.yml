@@ -1,0 +1,19 @@
+# Quellen im Hayagriva-Format. Zitieren im Text: @ansible-docs oder #cite(<ansible-docs>)
+ansible-docs:
+  type: Web
+  title: Ansible Documentation
+  author: Red Hat
+  url: https://docs.ansible.com/
+  date: 2026-12-22
+semaphore-docs:
+  type: Web
+  title: Semaphore UI Documentation
+  author: Semaphore UI
+  url: https://docs.semaphoreui.com/
+  date: 2026-12-22
+gns3-docs:
+  type: Web
+  title: GNS3 Documentation
+  author: GNS3
+  url: https://docs.gns3.com/
+  date: 2026-12-22
