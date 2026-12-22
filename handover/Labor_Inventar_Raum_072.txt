@@ -1,0 +1,120 @@
+Labor-Inventar Raum 072 (Schueler-PC), erzeugt mit handover/Labor_Inventar.ps1 am 22.12.2026.
+Bereinigt fuer das oeffentliche Repo: Labornetz-IPs, MAC-Adressen, PC-Name, GNS3-User, Projektliste und GUI-Ballast ersetzt/entfernt. Original liegt lokal.
+Hinweis: Skript lief OHNE Admin-Shell -> lokale Admins, Firewall-Profile, WinRM-Listener und Hyper-V-Features fehlen.
+
+==================== ALLGEMEIN ====================
+PC: <LABOR-PC>   Benutzer: <LABOR-PC>\Security (lokal)   Admin-Shell: False
+Windows: Microsoft Windows 11 Enterprise 10.0.26300 Build 26300
+Hersteller/Modell: Dell Inc. Precision 5820 Tower X-Series   Domaene: WORKGROUP (PartOfDomain=False)
+RAM: 63,7 GB
+CPU: Intel(R) Core(TM) i9-10920X CPU @ 3.50GHz  Kerne=12 Threads=24  VT-Firmware=True
+Laufwerk C: frei 84 / 180 GB
+Laufwerk D: frei 787 / 932 GB
+Zeitzone: W. Europe Standard Time
+
+==================== VIRTUALISIERUNG / HYPER-V / VBS ====================
+Hypervisor laeuft bereits: False
+VBS-Status: 0 (aus)  Dienste aktiv: 0
+
+==================== ENERGIE ====================
+Energieschema: Ausbalanciert
+Standby nach (Wechselstrom): 0 = nie
+
+==================== SOFTWARE-VERSIONEN ====================
+  GNS3  2.2.61
+  VMware Workstation  17.0.0
+  Wireshark 4.6.7 x64
+gns3server: 2.2.61
+
+==================== NETZWERK-ADAPTER ====================
+Name                          InterfaceDescription                       Status LinkSpeed
+Ethernet 3                    Intel(R) Ethernet Connection (5) I219-LM   Up     1 Gbps
+VMware Network Adapter VMnet1 VMware Virtual Ethernet Adapter for VMnet1 Up     100 Mbps
+VMware Network Adapter VMnet8 VMware Virtual Ethernet Adapter for VMnet8 Up     100 Mbps
+(kein 10-GbE-Adapter sichtbar)
+
+==================== IP-KONFIGURATION ====================
+Ethernet 3                          IP=<LABORNETZ>.x/24  GW=<LABORNETZ>.254  DNS=(leer)  DHCP=Enabled
+VMware Network Adapter VMnet8       IP=192.168.116.1/24  DHCP=Enabled
+VMware Network Adapter VMnet1       IP=192.168.153.1/24  DHCP=Enabled
+Gateway-Ping: True
+
+==================== VMWARE VIRTUAL NETWORK EDITOR (VMnet) ====================
+  vmnet1 (host-only): 192.168.153.0/24, DHCP 192.168.153.128-254
+  vmnet8 (NAT):       192.168.116.0/24, DHCP 192.168.116.128-254, Router 192.168.116.2
+  vmnet0 (bridged):   nicht explizit konfiguriert (VMnetBridge ohne Eintrag)
+
+==================== GNS3 VM (VMX-Dateien) ====================
+--- C:\VMs\GNS3\GNS3-VM.vmx
+  displayname = "GNS3-VM"
+  guestos = "ubuntu-64"
+  numvcpus = "8"
+  memsize = "32048"
+  ethernet0.virtualdev = "e1000"
+  ethernet0.connectiontype = "hostonly"
+  ethernet1.virtualdev = "e1000"
+  ethernet1.connectiontype = "nat"
+  vhv.enable = "TRUE"
+Laufende VMs: 0
+
+==================== GNS3-KONFIGURATION (gns3_server.ini, Passwort maskiert) ====================
+[Server]
+path = C:\Program Files\GNS3\gns3server.EXE
+ubridge_path = C:\Program Files\GNS3\ubridge\ubridge.EXE
+host = localhost
+port = 3080
+images_path = C:\Users\Security\GNS3\images
+projects_path = C:\Users\Security\GNS3\projects
+report_errors = True
+auto_start = True
+allow_console_from_anywhere = False
+auth = True
+user = <user>
+password = ***
+protocol = http
+console_start_port_range = 5000
+console_end_port_range = 10000
+udp_start_port_range = 10000
+udp_end_port_range = 20000
+(kein [GNS3VM]-Abschnitt in der Datei)
+
+==================== GNS3-KONFIGURATION (gns3_gui.ini, Auszug) ====================
+Builtin.default_nat_interface = vmnet8
+Qemu.enable_hardware_acceleration = true, require_hardware_acceleration = true
+VMware.host_type = ws, vmnet_start_range = 2, vmnet_end_range = 19, vmrun_path = "" (Standard), block_host_traffic = true
+telnet_console_command = Solar-PuTTY.exe --telnet ...
+vnc_console_command = tvnviewer.exe ...
+version = 2.2.61
+
+==================== IMAGES (C:\Users\Security\GNS3\images\QEMU) ====================
+  vios-adventerprisek9-m.spa.159-3.m6.qcow2  (55 MB)
+  vios-adventerprisek9-m.spa.159-3.m8.qcow2  (55 MB, ohne .md5sum)
+  vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2  (43 MB)
+  IOSv_startup_config.img, OVMF_*.fd, emptyXXG.qcow2 (Standard-Hilfsdateien)
+Lokaler GNS3-Server erreichbar (3080): False (GNS3 war nicht gestartet)
+
+==================== FIREWALL ====================
+Aktives Netzprofil: Ethernet 3 = Public
+Regeln zu GNS3/VMware/WinRM: keine gefunden
+(Profile nur mit Admin-Shell lesbar)
+
+==================== WINRM ====================
+Dienst: Running / Automatic
+Port 5985 lokal: True   5986: False
+(Listener nur mit Admin-Shell lesbar)
+
+==================== KONSOLE ZU ECHTGERAETEN ====================
+Serielle Ports: COM1 (onboard)
+
+==================== RUECKSETZSYSTEM / SCHUTZ ====================
+nichts gefunden
+
+==================== AUFFAELLIGKEITEN FUER H1 / UCS-NACHBAU ====================
+- GNS3 VM: Adapter 1 = host-only, Adapter 2 = NAT (nicht bridged wie im Guide beschrieben) -> am PC selbst bzw. im Labor geaendert?
+- Host binding = localhost -> fuer Echtgeraete/Lehrer-PC-Zugriff auf Labor-IP umstellen (siehe GNS3_VM_Einrichtung.md).
+- Kein [GNS3VM]-Abschnitt in gns3_server.ini -> GNS3 VM ist im Client evtl. nicht aktiviert oder wird anders verwaltet.
+- Kein 10-GbE-Adapter in diesem PC sichtbar (nur 1 GbE I219-LM).
+- WinRM nur HTTP 5985, kein HTTPS 5986 -> fuer ENAF-Bootstrap (5986) noch einzurichten.
+- Netzprofil Public, keine Firewall-Regeln fuer GNS3/WinRM.
+- VMware Workstation 17.0.0 (aelter als UCS?), GNS3 2.2.61, IOSv 15.9(3)M6/M8, IOSvL2 2020.
+- Nochmals als Administrator laufen lassen fuer Admins, Firewall, WinRM-Listener.
